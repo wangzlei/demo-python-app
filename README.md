@@ -25,29 +25,11 @@ demo-python-app/
 
 ## Installation and Running
 
-### Method 1: Install dependencies using pip
 
-1. Install Flask:
 ```bash
-pip install flask
+./start.sh
 ```
 
-2. Run the application:
-```bash
-python app.py
-```
-
-### Method 2: Using requirements.txt
-
-1. Install all dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-2. Run the application:
-```bash
-python app.py
-```
 
 ### Accessing the Application
 
