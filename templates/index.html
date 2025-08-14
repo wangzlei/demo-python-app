@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+    <h1 class="display-4">Welcome to Flask Demo App</h1>
+    <p class="lead">This is a simple Python Flask web application example.</p>
+    <hr class="my-4">
+    <p>This app demonstrates basic routing, templating, and API endpoint functionality.</p>
+    <a class="btn btn-light btn-lg" href="{{ url_for('about') }}" role="button">Learn More</a>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Features</h5>
+                <ul class="list-unstyled">
+                    <li>✓ Flask Web Framework</li>
+                    <li>✓ Jinja2 Template Engine</li>
+                    <li>✓ Bootstrap UI Components</li>
+                    <li>✓ RESTful API Endpoints</li>
+                    <li>✓ Responsive Design</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">API Test</h5>
+                <p class="card-text">Click the buttons below to test the API endpoints:</p>
+                <button class="btn btn-primary me-2" onclick="testAPI()">Test Hello API</button>
+                <button class="btn btn-success" onclick="testS3API()">Test S3 API</button>
+                <div id="api-result" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function testAPI() {
+    fetch('/api/hello')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('api-result').innerHTML = 
+                '<div class="alert alert-success"><strong>Hello API Response:</strong><br><pre>' + JSON.stringify(data, null, 2) + '</pre></div>';
+        })
+        .catch(error => {
+            document.getElementById('api-result').innerHTML = 
+                '<div class="alert alert-danger">API Error: ' + error + '</div>';
+        });
+}
+
+function testS3API() {
+    document.getElementById('api-result').innerHTML = 
+        '<div class="alert alert-info">Loading S3 buckets...</div>';
+    
+    fetch('/api/bar')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('api-result').innerHTML = 
+                '<div class="alert alert-success"><strong>S3 API Response:</strong><br><pre>' + JSON.stringify(data, null, 2) + '</pre></div>';
+        })
+        .catch(error => {
+            document.getElementById('api-result').innerHTML = 
+                '<div class="alert alert-danger">S3 API Error: ' + error + '</div>';
+        });
+}
+</script>
+{% endblock %}

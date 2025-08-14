@@ -1,0 +1,11 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+Jinja2==3.1.2
+MarkupSafe==2.1.3
+itsdangerous==2.1.2
+click==8.1.7
+boto3==1.34.131
+opentelemetry-api
+aws-opentelemetry-distro
+# -e /Users/wangzl/workplace/adot/aws-otel-python-instrumentation/aws-opentelemetry-distro
+jedi
